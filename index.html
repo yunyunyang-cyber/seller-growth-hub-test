@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shopee 卖家邀请品机会池：筛选商品、复制邀请 ID 并查看提报要求。">
+  <title>邀请品机会池</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="products">
+  <nav class="site-nav" aria-label="主要导航">
+    <a class="brand" href="index.html">Seller Growth Hub</a>
+    <div class="nav-links">
+      <a class="active" href="index.html">邀请品</a>
+      <a href="self-selection.html">自主上新品</a>
+      <a href="listing-guide.html">Listing 优化指南</a>
+    </div>
+  </nav>
+
+  <main class="page-shell">
+    <header class="hero hero-products">
+      <div>
+        <span class="eyebrow">Makeup · 最新机会商品</span>
+        <h1>邀请品机会池</h1>
+        <p>筛选适合你的商品，复制邀请 ID 后前往 SCS 卖家后台报名。建议报满同一邀请 ID 下的全部型号，获得更完整的流量机会。</p>
+      </div>
+      <div class="hero-actions">
+        <a class="button button-light" href="listing-guide.html">先看 Listing 指南</a>
+        <a class="button button-ghost-light" href="#products">开始选品</a>
+      </div>
+    </header>
+
+    <section class="notice" aria-label="报名说明">
+      <strong>核价说明</strong>
+      <span>页面展示价格为商品提报的目标参考价。平台将结合商品、规格和市场竞争情况审核，最终结果以平台审核为准。如有疑问，请准备成本、规格及同款证明联系对应买手复核。</span>
+    </section>
+
+    <section class="quick-start" aria-labelledby="quick-title">
+      <div>
+        <span class="section-kicker">新手快捷入口</span>
+        <h2 id="quick-title">从推荐条件开始</h2>
+      </div>
+      <div class="quick-chips" id="quickFilters">
+        <button type="button" data-quick="top">Top 机会</button>
+        <button type="button" data-quick="exact">100% 同款</button>
+        <button type="button" data-quick="similar">相似款</button>
+        <button type="button" data-quick="low">5 元以内</button>
+        <button type="button" data-quick="latest">最近更新</button>
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="商品筛选">
+      <div class="filter-head">
+        <div>
+          <span class="section-kicker">筛选商品</span>
+          <h2>找到适合你的机会</h2>
+        </div>
+        <button class="mobile-filter-toggle" id="mobileFilterToggle" type="button" aria-expanded="false">展开更多筛选</button>
+      </div>
+      <div class="filter-grid" id="filterGrid">
+        <label class="field field-search"><span>搜索</span><input id="searchInput" type="search" placeholder="商品标题 / 邀请 ID / Model ID"></label>
+        <label class="field"><span>二级类目</span><select id="l2Filter"><option value="">全部</option></select></label>
+        <label class="field"><span>三级类目</span><select id="l3Filter"><option value="">全部</option></select></label>
+        <label class="field"><span>四级类目</span><select id="l4Filter"><option value="">全部</option></select></label>
+        <label class="field"><span>同款要求</span><select id="matchFilter"><option value="">全部</option></select></label>
+        <label class="field"><span>更新时间</span><select id="dateFilter"><option value="">全部</option></select></label>
+        <label class="field"><span>目标价格段</span><select id="priceRangeFilter"><option value="">全部</option><option value="0-5">0–5</option><option value="5-10">5–10</option><option value="10-20">10–20</option><option value="20-50">20–50</option><option value="50+">50+</option></select></label>
+        <label class="field"><span>最低价</span><input id="minPrice" type="number" min="0" step="0.01" placeholder="¥ 0"></label>
+        <label class="field"><span>最高价</span><input id="maxPrice" type="number" min="0" step="0.01" placeholder="不限"></label>
+        <label class="field"><span>排序</span><select id="sortOrder"><option value="default">默认排序</option><option value="priceAsc">价格升序</option><option value="priceDesc">价格降序</option><option value="dateDesc">最近更新</option></select></label>
+        <label class="field"><span>展示方式</span><select id="viewMode"><option value="product">按邀请品分组</option><option value="model">显示全部型号</option></select></label>
+        <button class="button button-outline reset-button" id="resetFilters" type="button">重置筛选</button>
+      </div>
+      <div class="active-filter-row" id="activeFilters" aria-live="polite"></div>
+    </section>
+
+    <section id="products" class="results-section">
+      <div class="results-head">
+        <div><span class="section-kicker">筛选结果</span><h2 id="countDisplay">正在读取商品…</h2></div>
+        <p class="result-note">勾选商品后可批量复制邀请 ID</p>
+      </div>
+      <div id="loadState" class="load-state">正在加载 data.csv…</div>
+      <div id="productGrid" class="product-grid" aria-live="polite"></div>
+      <nav id="pagination" class="pagination" aria-label="商品分页"></nav>
+    </section>
+  </main>
+
+  <aside class="batch-bar" id="batchBar" aria-live="polite">
+    <span>已选择 <strong id="selectedCount">0</strong> 个邀请品</span>
+    <div>
+      <button class="button button-ghost-light" id="clearSelection" type="button">清空</button>
+      <button class="button button-light" id="copySelected" type="button">复制邀请 ID</button>
+    </div>
+  </aside>
+
+  <div class="image-modal" id="imageModal" role="dialog" aria-modal="true" aria-label="商品大图" hidden>
+    <button type="button" aria-label="关闭大图">×</button><img id="modalImg" alt="商品大图">
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer"><span>Seller Growth Hub</span><span>Designed by Ethan Cai · 运营内容更新版</span></footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
