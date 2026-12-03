@@ -85,6 +85,6 @@ async function loadSimilarIndex() {
 async function initDetail(){
   const params=new URLSearchParams(location.search),key=params.get('item'),back=params.get('return');
   if(back&&/^index\.html(?:[?#]|$)/.test(back))detail$('backToPool').href=back;
-  try{const {items}=await Catalog.load();const item=items.find(item=>item.key===key);if(!item){detail$('detailState').textContent='此商品已下线或链接无效，请返回机会池查看最新商品。';return;}detailState.item=item;const index=await loadSimilarIndex();renderDetail(item, items, index);}catch(error){detail$('detailState').textContent='商品读取失败，请刷新重试或返回机会池。';console.error(error);}
+  try{const {items}=await Catalog.load();const raw=Catalog.cleanId(key);const item=items.find(item=>item.key===raw)||items.find(item=>item.inviteIds.includes(raw))||items.find(item=>item.models.some(model=>Catalog.cleanId(model.modelId)===raw));if(!item){detail$('detailState').textContent='此商品已下线或链接无效，请返回机会池查看最新商品。';return;}detailState.item=item;const index=await loadSimilarIndex();renderDetail(item, items, index);}catch(error){detail$('detailState').textContent='商品读取失败，请刷新重试或返回机会池。';console.error(error);}
 }
 document.addEventListener('DOMContentLoaded',initDetail);
