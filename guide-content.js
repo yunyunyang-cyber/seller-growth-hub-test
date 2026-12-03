@@ -22,7 +22,7 @@ window.GUIDE_CONTENT={
       {num:"01",title:"首图：3 秒看懂卖什么",why:"买家先看图再读文字。主体、效果和核心差异必须同时清楚。",good:"产品主体大、效果明确、风格统一；多色号选主推吸睛色。",bad:"主体小、背景乱、只放包装或用中文堆满卖点。",images:["image92.png","image93.png","image90.png"]},
       {num:"02",title:"英文标题：先说品类和关键规格",why:"新人最容易把中文直译或重复堆词，导致用户看不懂、搜索权重受影响。",good:"Brand + Product + Key Feature + Use Case；套装前置件数，彩妆盘前置颜色数。",bad:"全大写、中文网络词直译、同一关键词重复两次以上。",images:["image91.png","image100.png"]},
       {num:"03",title:"商详：用图解释效果与使用方法",why:"纯文字参数无法建立信任，特别是白牌商品更需要视觉证明。",good:"核心卖点 → 适用人群 → 参数 → 使用方法 → 包装清单；英文约 500 字符内。",bad:"复制标题凑字数、整段机翻、只写基础参数、图片与主图完全重复。",images:["image98.png","image95.png"]},
-      {num:"04",title:"变体：不点图片也能选对",why:"只写 A01、A02 会让用户逐个试错，直接增加流失。",good:"01 Ivory、02 Natural White、Dark Brown · 3.5g。",bad:"仅使用内部代码，颜色、容量和数量信息不清。",images:["image94.png","image101.png"]}
+      {num:"04",title:"变体：不点图片也能选对",why:"只写 A01、A02 会让用户逐个试错，直接增加流失。",good:"01 Ivory、02 Natural White、Dark Brown · 3.5g。",bad:"仅使用内部代码，颜色、容量和数量信息不清。",images:["image101.png","image94.png"]}
     ],
     premium:[
       {title:"美妆礼盒",headline:"完整展示内容，先卖“礼物感”",image:"image112.png",formula:"节日场景 + X PCS + 核心品类 + Gift Set"},

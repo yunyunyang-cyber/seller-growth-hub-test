@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="来自 Shopee 前台热销商品的全托管邀请品机会池。">
-  <title>Shopee 热销邀请品机会池</title>
+  <title>全托管机会商品池 · Shopee 热销邀请品</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="v2.css"><link rel="stylesheet" href="catalog.css">
 </head>
@@ -16,22 +16,22 @@
 
   <main class="page-shell home-v2">
     <header class="pool-banner">
-      <div class="pool-banner-copy"><span class="source-pill">Shopee 前台热销商品</span><h1>彩妆机会商品池</h1><p>选商品，查看全部色号与规格，复制邀请 ID 完成提报。</p><div class="pool-banner-meta"><span><b id="opportunityCount">—</b> 个商品机会</span><span>目标价 · 同款要求 · 全部规格</span></div></div>
+      <div class="pool-banner-copy"><span class="source-pill">Shopee 前台热销商品</span><h1>全托管机会商品池</h1><p>选商品，查看全部色号与规格，复制邀请 ID 完成提报。</p><div class="pool-banner-meta"><span><b id="opportunityCount">—</b> 个商品机会</span><span>目标价 · 同款要求 · 全部规格</span></div></div>
       
     </header>
 
     <section class="quick-start quick-start-v2" aria-labelledby="quick-title">
       <div><span class="section-kicker">按你的能力开始</span><h2 id="quick-title">新人快捷筛选</h2></div>
-      <div class="quick-chips" id="quickFilters"><button type="button" data-quick="whiteLabel">相似款 · 白牌友好</button><button type="button" data-quick="top">Top 款</button><button type="button" data-quick="gift">套装 / 礼盒</button><button type="button" data-quick="exact">优先寻100%同款</button></div>
+      <div class="quick-chips" id="quickFilters"><button type="button" data-quick="whiteLabel" aria-pressed="false">相似款</button><button type="button" data-quick="exact" aria-pressed="false">优先上100% 同款</button><button type="button" data-quick="top" aria-pressed="false">TOP级机会品</button><button type="button" data-quick="gift" aria-pressed="false">高客单款-套装 / 礼盒</button></div>
     </section>
 
     <section class="filter-panel" aria-label="商品筛选">
       <div class="filter-head"><div><span class="section-kicker">机会筛选器</span><h2>找到你能做的商品</h2></div><button class="mobile-filter-toggle" id="mobileFilterToggle" type="button" aria-expanded="false">展开更多筛选</button></div>
       <div class="filter-grid" id="filterGrid">
         <label class="field field-search"><span>搜商品 / Item ID / 邀请 ID</span><input id="searchInput" type="search" placeholder="如：lipstick、眉笔、Item ID、IVCN…"></label>
-        <label class="field"><span>品牌</span><select id="brandFilter"><option value="">全部</option></select></label>
+        <div class="field field-brand"><label for="brandFilter">品牌（输入首字母模糊搜索）</label><div class="brand-combo"><input id="brandFilter" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="brandSuggest" placeholder="如 may、foc、tony…"><button class="brand-clear" id="brandClear" type="button" aria-label="清空品牌筛选" hidden>×</button><ul class="brand-suggest" id="brandSuggest" role="listbox" aria-label="品牌候选" hidden></ul></div><p class="brand-hint" id="brandHint"></p></div>
         <label class="field"><span>二级类目</span><select id="l2Filter"><option value="">全部</option></select></label><label class="field"><span>三级类目</span><select id="l3Filter"><option value="">全部</option></select></label><label class="field"><span>四级类目</span><select id="l4Filter"><option value="">全部</option></select></label>
-        <label class="field field-highlight"><span>同款要求</span><select id="matchFilter"><option value="">全部</option></select></label>
+        <label class="field field-highlight"><span>平台要求</span><select id="matchFilter"><option value="">全部</option></select></label>
         <label class="field"><span>目标价格段</span><select id="priceRangeFilter"><option value="">全部</option><option value="0-5">0–5</option><option value="5-10">5–10</option><option value="10-20">10–20</option><option value="20-50">20–50</option><option value="50+">50+</option></select></label>
         <label class="field"><span>最低目标价</span><input id="minPrice" type="number" min="0" step=".01" placeholder="¥ 0"></label><label class="field"><span>最高目标价</span><input id="maxPrice" type="number" min="0" step=".01" placeholder="不限"></label>
         <label class="field"><span>排序</span><select id="sortOrder"><option value="default">默认排序</option><option value="priceAsc">目标价升序</option><option value="priceDesc">目标价降序</option></select></label><button class="button button-outline reset-button" id="resetFilters" type="button">清空条件</button>
