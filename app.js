@@ -2,7 +2,7 @@ const state={rows:[],items:[],filtered:[],page:1,pageSize:40,selected:new Set(),
 const $=id=>document.getElementById(id);
 const {escape:escapeHtml,unique,priceRange}=Catalog;
 const controls={searchInput:'搜索',brandFilter:'品牌',l2Filter:'二级类目',l3Filter:'三级类目',l4Filter:'四级类目',matchFilter:'平台要求',priceRangeFilter:'目标价格段',minPrice:'最低价',maxPrice:'最高价',sortOrder:'排序'};
-const matchLabels={'相似款':'相似款','优先寻100%同款':'优先上100% 同款'};
+const matchLabels={'相似款':'白牌友好-可上相似款','优先寻100%同款':'品牌友好-寻找100%同款'};
 const storageKey='seller-growth:selected-items';
 function persistSelection(){try{sessionStorage.setItem(storageKey,JSON.stringify([...state.selected]));}catch{}}
 function setOptions(id,values){const select=$(id),current=select.value;select.innerHTML=`<option value="">全部</option>`+values.map(value=>`<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join('');if(values.includes(current))select.value=current;}

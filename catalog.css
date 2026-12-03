@@ -20,3 +20,10 @@
 .source-link-bar a:hover{text-decoration:underline}
 .source-link-bar[hidden]{display:none}
 .similar-offer-lead{margin:0 0 6px;font-weight:700;color:#7a4a12}
+@media(min-width:641px){}
+.quick-chips button{background:transparent}
+.quick-chips button:hover{background:#fff5f1}
+.listing-gallery .zoomable{position:relative}
+.case-badge{position:absolute;top:8px;left:8px;z-index:2;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.3px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.case-badge.do{background:#0e8a63;color:#fff}
+.case-badge.dont{background:#b3261e;color:#fff}
