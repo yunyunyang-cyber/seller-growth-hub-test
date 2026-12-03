@@ -27,3 +27,5 @@
 .case-badge{position:absolute;top:8px;left:8px;z-index:2;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.3px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
 .case-badge.do{background:#0e8a63;color:#fff}
 .case-badge.dont{background:#b3261e;color:#fff}
+
+.copy-inline{margin-left:8px;padding:0;border:0;background:transparent;font-size:13px;font-weight:700;color:#c0402a;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
