@@ -17,11 +17,12 @@
     const items=[...grouped].map(([key,models])=>{const top = models.some(model => model.sourceType === 'A'); const seen=new Set();models=models.filter(row=>{const id=JSON.stringify([row.modelId||row.variant,row.inviteId,row.price]);if(seen.has(id))return false;seen.add(id);return true;});return {...models[0],key,models,top,supplierUrl:models.find(model=>model.supplierUrl)?.supplierUrl||'',itemImgUrl:models.find(model=>model.itemImgUrl)?.itemImgUrl||'',brands:unique(models.map(x=>x.brand)),matches:unique(models.map(x=>x.match)),inviteIds:unique(models.map(x=>x.inviteId)),minPrice:Math.min(...models.map(x=>x.price)),maxPrice:Math.max(...models.map(x=>x.price)),date:models.map(x=>x.date).sort((a,b)=>new Date(b)-new Date(a))[0]||''};});
     return {rows,items,hasMatch:rows.some(x=>x.match)};
   }
-  function relatedItems(item, items) {
-    if (!item.itemImgUrl || !item.l4) return [];
-    const imageKey = value => value ? new URL(value).pathname : '';
-    const brandKey = product => product.brands.map(brand => brand.toLowerCase()).sort().join('|');
-    return items.filter(candidate => candidate.key !== item.key && candidate.l3 === item.l3 && candidate.l4 === item.l4 && brandKey(candidate) === brandKey(item) && imageKey(candidate.itemImgUrl) === imageKey(item.itemImgUrl)).slice(0, 6);
+  function sameImageCandidates(item, items) {
+    if (!item.itemImgUrl) return [];
+    const imageKey = value => { try { return value ? new URL(value).pathname : ''; } catch { return ''; } };
+    const key = imageKey(item.itemImgUrl);
+    if (!key) return [];
+    return items.filter(candidate => candidate.key !== item.key && imageKey(candidate.itemImgUrl) === key);
   }
   async function load(){const response=await fetch('data.csv',{cache:'no-store'});if(!response.ok)throw new Error(`HTTP ${response.status}`);return readData(await response.text());}
   const money=value=>`¥${value.toFixed(2).replace(/\.00$/,'')}`;
@@ -29,5 +30,5 @@
   const itemImage=item=>item.itemImgUrl||item.imgUrl||'';
   const modelImage=(model,item)=>model.imgUrl||itemImage(item);
   async function copy(text){try{await navigator.clipboard.writeText(text);}catch{const area=document.createElement('textarea');area.value=text;document.body.append(area);area.select();const ok=document.execCommand('copy');area.remove();if(!ok)throw new Error('copy failed');}}
-  root.Catalog={cleanId,escape,safeUrl,parseCsv,readData,load,unique,money,priceRange,itemImage,modelImage,relatedItems,copy};
+  root.Catalog={cleanId,escape,safeUrl,parseCsv,readData,load,unique,money,priceRange,itemImage,modelImage,sameImageCandidates,copy};
 })(typeof window==='undefined'?globalThis:window);
