@@ -29,3 +29,7 @@
 .case-badge.dont{background:#b3261e;color:#fff}
 
 .copy-inline{margin-left:8px;padding:0;border:0;background:transparent;font-size:13px;font-weight:700;color:#c0402a;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.brand-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.brand-chips[hidden]{display:none}.brand-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 8px;border:1px solid #ffd0bd;border-radius:999px;background:#fff3ec;color:#b93f22;font-size:13px;font-weight:600;cursor:pointer}.brand-chip:hover{background:#ffe6da}.brand-chip span{font-size:15px;line-height:1}.brand-tick{font-weight:700;color:#1f8b4c}
+.detail-actions-card{display:grid;gap:10px;margin-top:16px;padding:16px;border:1px solid #e7e9ee;border-radius:14px;background:#fff}.detail-actions-card .button{width:100%;font-size:15px}
+.selected-invite .invite-row{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.selected-invite .invite-row span{flex:0 0 auto}.selected-invite .invite-row+.invite-row{margin-top:6px}
+.source-link-bar{display:flex;align-items:center;gap:10px;margin-top:22px;padding:10px 14px;border:1px dashed #ffd0bd;border-radius:12px;background:#fffaf7;font-size:14px;color:#806357}.source-link-bar[hidden]{display:none}.source-link-bar a{font-weight:700;color:#c0402a}

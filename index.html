@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="来自 Shopee 前台热销商品的全托管邀请品机会池。">
   <title>全托管机会商品池 · Shopee 热销邀请品</title>
-  <link rel="stylesheet" href="styles.css?v=20261203g">
-  <link rel="stylesheet" href="v2.css?v=20261203g"><link rel="stylesheet" href="catalog.css?v=20261203g">
+  <link rel="stylesheet" href="styles.css?v=20261203h">
+  <link rel="stylesheet" href="v2.css?v=20261203h"><link rel="stylesheet" href="catalog.css?v=20261203h">
 </head>
 <body data-page="products">
   <nav class="site-nav" aria-label="主要导航">
@@ -29,7 +29,7 @@
       <div class="filter-head"><div><span class="section-kicker">机会筛选器</span><h2>找到你能做的商品</h2></div><button class="mobile-filter-toggle" id="mobileFilterToggle" type="button" aria-expanded="false">展开更多筛选</button></div>
       <div class="filter-grid" id="filterGrid">
         <label class="field field-search"><span>搜商品 / Item ID / 邀请 ID</span><input id="searchInput" type="search" placeholder="如：lipstick、眉笔、Item ID、IVCN…"></label>
-        <div class="field field-brand"><label for="brandFilter">品牌（输入首字母模糊搜索）</label><div class="brand-combo"><input id="brandFilter" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="brandSuggest" placeholder="如 may、foc、tony…"><button class="brand-clear" id="brandClear" type="button" aria-label="清空品牌筛选" hidden>×</button><ul class="brand-suggest" id="brandSuggest" role="listbox" aria-label="品牌候选" hidden></ul></div><p class="brand-hint" id="brandHint"></p></div>
+        <div class="field field-brand"><label for="brandFilter">品牌（可多选，输入首字母模糊搜索）</label><div class="brand-combo"><input id="brandFilter" type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="brandSuggest" placeholder="如 may、foc、tony…，可多选"><button class="brand-clear" id="brandClear" type="button" aria-label="清空品牌筛选" hidden>×</button><ul class="brand-suggest" id="brandSuggest" role="listbox" aria-label="品牌候选" hidden></ul></div><div class="brand-chips" id="brandChips" hidden></div><p class="brand-hint" id="brandHint"></p></div>
         <label class="field"><span>二级类目</span><select id="l2Filter"><option value="">全部</option></select></label><label class="field"><span>三级类目</span><select id="l3Filter"><option value="">全部</option></select></label><label class="field"><span>四级类目</span><select id="l4Filter"><option value="">全部</option></select></label>
         <label class="field field-highlight"><span>平台要求</span><select id="matchFilter"><option value="">全部</option></select></label>
         <label class="field"><span>目标价格段</span><select id="priceRangeFilter"><option value="">全部</option><option value="0-5">0–5</option><option value="5-10">5–10</option><option value="10-20">10–20</option><option value="20-50">20–50</option><option value="50+">50+</option></select></label>
@@ -62,6 +62,6 @@
   <aside class="batch-bar" id="batchBar" aria-live="polite"><span>已选择 <strong id="selectedCount">0</strong> 个商品</span><div><button class="button button-ghost-light" id="clearSelection" type="button">清空</button><button class="button button-light" id="copySelected" type="button">批量复制邀请 ID</button></div></aside>
   <div class="image-modal" id="imageModal" role="dialog" aria-modal="true" aria-label="商品大图" hidden><button type="button" aria-label="关闭大图">×</button><img id="modalImg" alt="商品大图"></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
   <footer class="site-footer"><span>全托管卖家成长站</span><span>机会数据以页面最新更新时间为准</span></footer>
-  <script src="catalog.js?v=20261203g" defer></script><script src="app.js?v=20261203g" defer></script>
+  <script src="catalog.js?v=20261203h" defer></script><script src="app.js?v=20261203h" defer></script>
 </body>
 </html>

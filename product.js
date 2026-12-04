@@ -12,7 +12,8 @@ function selectModel(index){
   detail$('selectedVariant').textContent=model.variant||'默认规格';
   detail$('selectedPrice').textContent=detailMoney(model.price);
   detail$('selectedInvite').textContent=model.inviteId;
-  detail$('selectedModel').textContent=model.inviteModelId||'未提供';
+  detail$('selectedInviteModel').textContent=model.inviteModelId||'未提供';
+  detail$('selectedModel').textContent=model.modelId||'未提供';
   detail$('selectedMatch').textContent=model.match||'以机会要求为准';
   const original=detail$('originalProduct');original.href=model.link||'#';original.hidden=!model.link;
   detail$('similarOffer').hidden = model.match !== '优先寻100%同款';
@@ -60,15 +61,15 @@ function renderDetail(item, items, index){
       <div class="detail-variant-heading"><h2>全部 ${item.models.length} 个规格</h2><span>色号 / 容量 / 套装</span></div>
       <p class="detail-help">选择下方规格，查看对应色号图片、目标价和邀请 ID。左侧展示商品主图。</p>
       <div class="model-picker" role="group" aria-label="全部商品规格">${item.models.map((model,index)=>`<button class="model-option" type="button" data-model="${index}" aria-pressed="false"><img src="${detailEscape(Catalog.modelImage(model,item))}" alt="" loading="lazy"><span><b>${detailEscape(model.variant||'默认规格')}</b><strong>${detailMoney(model.price)}</strong></span></button>`).join('')}</div>
-      <section class="selected-model" aria-live="polite" aria-label="已选规格详情"><div class="selected-model-head"><span>当前规格</span><strong id="selectedPrice"></strong></div><div class="selected-model-preview"><img id="selectedModelImage" alt="当前规格图片"><h3 id="selectedVariant"></h3></div><dl><div><dt>同款要求</dt><dd id="selectedMatch"></dd></div><div><dt>邀请商品规格 ID</dt><dd><span id="selectedModel"></span><button class="copy-inline" id="copyModel" type="button">复制</button></dd></div></dl><div id="similarOffer" class="similar-offer" hidden><p class="similar-offer-lead">实在没有品牌货源？相似款也有机会</p><p id="similarPriceLine">相似款参考价 <strong id="similarPrice"></strong></p><p>相似款名额有限，价优品优者得。提报相似款前请咨询买手。</p></div><div class="selected-invite"><span>邀请 ID</span><b id="selectedInvite"></b></div><div class="detail-actions"><button id="copyCurrent" type="button" class="button button-primary">复制此规格邀请 ID</button></div></section>
-      <div class="source-link-bar" id="sourceLinkBar" hidden><span>想找这一款的货源？</span><a id="sourceLink" target="_blank" rel="noopener noreferrer">1688 找相似货源 →</a></div>
-      <div class="detail-all-actions"><button id="copyAll" class="button button-outline" type="button">复制此商品全部邀请 ID（${item.inviteIds.length}）</button></div><p class="detail-price-notice">目标价为商品提报参考，最终核价以平台审核为准。同一邀请 ID 可对应多个规格，请按实际可售规格提报。</p>
-    </section></div>${recommendations(item, detailState.related, detail$('backToPool').getAttribute('href'))}<section class="how-to-report detail-report"><div><span class="section-kicker">准备好商品后</span><h2>进入 SCS 完成报名</h2></div><ol><li><b>01</b><span><strong>核对商品规格</strong>确认同款要求与目标参考价</span></li><li><b>02</b><span><strong>复制邀请 ID</strong>选择可承接的规格</span></li><li><b>03</b><span><strong>进入 SCS 报名</strong>商品管理 → 机会商品 → 输入 ID</span></li></ol></section>`;
+      <section class="selected-model" aria-live="polite" aria-label="已选规格详情"><div class="selected-model-head"><span>当前规格</span><strong id="selectedPrice"></strong></div><div class="selected-model-preview"><img id="selectedModelImage" alt="当前规格图片"><h3 id="selectedVariant"></h3></div><dl><div><dt>同款要求</dt><dd id="selectedMatch"></dd></div><div><dt>Model ID</dt><dd id="selectedModel"></dd></div></dl><div id="similarOffer" class="similar-offer" hidden><p class="similar-offer-lead">实在没有品牌货源？相似款也有机会</p><p id="similarPriceLine">相似款参考价 <strong id="similarPrice"></strong></p><p>相似款名额有限，价优品优者得。提报相似款前请咨询买手。</p></div><div class="selected-invite"><div class="invite-row"><span>邀请 ID</span><b id="selectedInvite"></b></div><div class="invite-row"><span>邀请规格 ID</span><b id="selectedInviteModel"></b><button class="copy-inline" id="copyModel" type="button">复制</button></div></div></section>
+      <div class="detail-actions-card"><button id="copyCurrent" type="button" class="button button-primary">复制此规格邀请 ID</button><button id="copyAll" class="button button-outline" type="button">复制此商品全部邀请 ID（${item.inviteIds.length}）</button></div>
+      <p class="detail-price-notice">目标价为商品提报参考，最终核价以平台审核为准。同一邀请 ID 可对应多个规格，请按实际可售规格提报。</p>
+    </section></div>${recommendations(item, detailState.related, detail$('backToPool').getAttribute('href'))}<section class="how-to-report detail-report"><div><span class="section-kicker">准备好商品后</span><h2>进入 SCS 完成报名</h2></div><ol><li><b>01</b><span><strong>核对商品规格</strong>确认同款要求与目标参考价</span></li><li><b>02</b><span><strong>复制邀请 ID</strong>选择可承接的规格</span></li><li><b>03</b><span><strong>进入 SCS 报名</strong>商品管理 → 机会商品 → 输入 ID</span></li></ol></section><div class="source-link-bar" id="sourceLinkBar" hidden><span>想找这一款的货源？</span><a id="sourceLink" target="_blank" rel="noopener noreferrer">1688 找相似货源 →</a></div>`;
   detail$('productDetail').hidden=false;detail$('detailState').hidden=true;
   selectModel(0);
   detail$('productDetail').addEventListener('click',event=>{const button=event.target.closest('[data-model]');if(button)selectModel(Number(button.dataset.model));});
   detail$('copyCurrent').addEventListener('click',()=>copyDetail([item.models[detailState.selected].inviteId]));
-  detail$('copyModel').addEventListener('click',async()=>{const id=detailState.item.models[detailState.selected].inviteModelId;if(!id)return detailToast('该规格暂无邀请商品规格 ID');try{await Catalog.copy(id);detailToast('已复制邀请商品规格 ID');}catch{detailToast('复制失败，请手动复制');}});
+  detail$('copyModel').addEventListener('click',async()=>{const id=detailState.item.models[detailState.selected].inviteModelId;if(!id)return detailToast('该规格暂无邀请规格 ID');try{await Catalog.copy(id);detailToast('已复制邀请规格 ID');}catch{detailToast('复制失败，请手动复制');}});
   detail$('copyAll').addEventListener('click',()=>copyDetail(item.inviteIds));
   const copyGroup = detail$('copyGroup');
   if (copyGroup) copyGroup.addEventListener('click', copyGroupIds);
