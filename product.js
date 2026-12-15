@@ -2,6 +2,9 @@ const detailState={item:null,selected:0,lastFocus:null};
 const detail$=id=>document.getElementById(id);
 const {escape:detailEscape,money:detailMoney}=Catalog;
 function detailToast(message){detail$('toast').textContent=message;detail$('toast').classList.add('show');clearTimeout(detailToast.timer);detailToast.timer=setTimeout(()=>detail$('toast').classList.remove('show'),1800);}
+function modelBlocked(model){return Number.isFinite(model.quota)&&model.quota<=0;}
+function modelQuotaTag(model){if(!Number.isFinite(model.quota))return '';if(model.quota<=0)return '<em class="mo-quota full">名额已满</em>';if(model.quota===1)return '<em class="mo-quota tight">名额紧张</em>';return '';}
+function availableIds(item){return [...new Set(item.models.filter(model=>!modelBlocked(model)).map(model=>model.inviteId).filter(Boolean))];}
 async function copyDetail(ids){try{await Catalog.copy(ids.join('\n'));detailToast(`已复制 ${ids.length} 个邀请 ID`);}catch{detailToast('复制失败，请选中邀请 ID 手动复制');}}
 function selectModel(index){
   detailState.selected=index;const model=detailState.item.models[index];
@@ -24,6 +27,8 @@ function selectModel(index){
   if (supplierUrl) supplierLink.href = supplierUrl;
   sourceBar.hidden = !supplierUrl;
   document.querySelectorAll('[data-model]').forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===index));});
+  const blocked=modelBlocked(model);
+  ['copyInvite','copyModel'].forEach(id=>{const button=detail$(id);button.disabled=blocked;button.textContent=blocked?'名额已满':'复制';});
 }
 function recommendations(item, related, back) {
   if (!related.length) return "";
@@ -60,7 +65,7 @@ function renderDetail(item, items, index){
       <div class="detail-price-range"><span>商品目标参考价</span><strong>${Catalog.priceRange(item)}</strong><small>不同规格价格不同，请选择规格查看对应目标价</small></div>
       <div class="detail-variant-heading"><h2>全部 ${item.models.length} 个规格</h2><span>色号 / 容量 / 套装</span></div>
       <p class="detail-help">选择下方规格，查看对应色号图片、目标价和邀请 ID。左侧展示商品主图。</p>
-      <div class="model-picker" role="group" aria-label="全部商品规格">${item.models.map((model,index)=>`<button class="model-option" type="button" data-model="${index}" aria-pressed="false"><img src="${detailEscape(Catalog.modelImage(model,item))}" alt="" loading="lazy"><span><b>${detailEscape(model.variant||'默认规格')}</b><strong>${detailMoney(model.price)}</strong></span></button>`).join('')}</div>
+      <div class="model-picker" role="group" aria-label="全部商品规格">${item.models.map((model,index)=>`<button class="model-option${modelBlocked(model)?' is-full':''}" type="button" data-model="${index}" aria-pressed="false"><img src="${detailEscape(Catalog.modelImage(model,item))}" alt="" loading="lazy"><span><b>${detailEscape(model.variant||'默认规格')}</b><strong>${detailMoney(model.price)}</strong>${modelQuotaTag(model)}</span></button>`).join('')}</div>
       <section class="selected-model" aria-live="polite" aria-label="已选规格详情"><div class="selected-model-head"><span>当前规格</span><strong id="selectedPrice"></strong></div><div class="selected-model-preview"><img id="selectedModelImage" alt="当前规格图片"><h3 id="selectedVariant"></h3></div><dl><div><dt>同款要求</dt><dd id="selectedMatch"></dd></div><div><dt>Model ID</dt><dd id="selectedModel"></dd></div></dl><div id="similarOffer" class="similar-offer" hidden><p class="similar-offer-lead">实在没有品牌货源？相似款也有机会</p><p id="similarPriceLine">相似款参考价 <strong id="similarPrice"></strong></p><p>相似款名额有限，价优品优者得。提报相似款前请咨询买手。</p></div></section>
       <div class="invite-panel"><div class="invite-row"><span>邀请 ID</span><b id="selectedInvite"></b><button class="copy-inline" id="copyInvite" type="button">复制</button></div><div class="invite-row"><span>邀请规格 ID</span><b id="selectedInviteModel"></b><button class="copy-inline" id="copyModel" type="button">复制</button></div><div class="source-link-bar" id="sourceLinkBar" hidden><a id="sourceLink" target="_blank" rel="noopener noreferrer">1688 找相似货源 →</a></div></div>
       <p class="detail-price-notice">目标价为商品提报参考，最终核价以平台审核为准。同一邀请 ID 可对应多个规格，请按实际可售规格提报。</p>
@@ -68,8 +73,8 @@ function renderDetail(item, items, index){
   detail$('productDetail').hidden=false;detail$('detailState').hidden=true;
   selectModel(0);
   detail$('productDetail').addEventListener('click',event=>{const button=event.target.closest('[data-model]');if(button)selectModel(Number(button.dataset.model));});
-  detail$('copyInvite').addEventListener('click',async()=>{const id=detailState.item.models[detailState.selected].inviteId;if(!id)return detailToast('该规格暂无邀请 ID');try{await Catalog.copy(id);detailToast('已复制邀请 ID');}catch{detailToast('复制失败，请手动复制');}});
-  detail$('copyModel').addEventListener('click',async()=>{const id=detailState.item.models[detailState.selected].inviteModelId;if(!id)return detailToast('该规格暂无邀请规格 ID');try{await Catalog.copy(id);detailToast('已复制邀请规格 ID');}catch{detailToast('复制失败，请手动复制');}});
+  detail$('copyInvite').addEventListener('click',async()=>{const model=detailState.item.models[detailState.selected];if(modelBlocked(model))return detailToast('该规格名额已满，暂不可提报');const id=model.inviteId;if(!id)return detailToast('该规格暂无邀请 ID');try{await Catalog.copy(id);detailToast('已复制邀请 ID');}catch{detailToast('复制失败，请手动复制');}});
+  detail$('copyModel').addEventListener('click',async()=>{const model=detailState.item.models[detailState.selected];if(modelBlocked(model))return detailToast('该规格名额已满，暂不可提报');const id=model.inviteModelId;if(!id)return detailToast('该规格暂无邀请规格 ID');try{await Catalog.copy(id);detailToast('已复制邀请规格 ID');}catch{detailToast('复制失败，请手动复制');}});
   const copyGroup = detail$('copyGroup');
   if (copyGroup) copyGroup.addEventListener('click', copyGroupIds);
 }
