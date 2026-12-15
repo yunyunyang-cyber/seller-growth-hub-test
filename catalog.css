@@ -86,3 +86,9 @@
 .page-nums button{min-width:40px;padding:0 8px}
 .page-nums button[aria-current="page"]{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
 .page-gap{color:#9aa0a6;padding:0 2px}
+
+.pagination .page-goto{min-width:52px}
+.pagination .goto-wrap{display:inline-flex;align-items:center;gap:6px}
+.pagination .goto-input{width:78px;height:38px;border:1px solid #dfe2e7;border-radius:9px;padding:0 8px;font:inherit;color:#30343b}
+.pagination .goto-ok,.pagination .goto-cancel{height:38px;padding:0 10px;border:1px solid #dfe2e7;border-radius:9px;background:#fff;cursor:pointer}
+.pagination .goto-ok{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
