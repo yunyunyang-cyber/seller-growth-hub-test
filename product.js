@@ -3,7 +3,7 @@ const detail$=id=>document.getElementById(id);
 const {escape:detailEscape,money:detailMoney}=Catalog;
 function detailToast(message){detail$('toast').textContent=message;detail$('toast').classList.add('show');clearTimeout(detailToast.timer);detailToast.timer=setTimeout(()=>detail$('toast').classList.remove('show'),1800);}
 function modelBlocked(model){return Number.isFinite(model.quota)&&model.quota<=0;}
-function modelQuotaTag(model){if(!Number.isFinite(model.quota))return '';if(model.quota<=0)return '<em class="mo-quota full">名额已满</em>';if(model.quota===1)return '<em class="mo-quota tight">剩一个名额</em>';return '';}
+function modelQuotaTag(model){if(!Number.isFinite(model.quota))return '';if(model.quota<=0)return '<em class="mo-quota full">名额已满</em>';if(model.quota===1)return '<em class="mo-quota tight">仅剩 1 个名额</em>';return '';}
 function availableIds(item){return [...new Set(item.models.filter(model=>!modelBlocked(model)).map(model=>model.inviteId).filter(Boolean))];}
 async function copyDetail(ids){try{await Catalog.copy(ids.join('\n'));detailToast(`已复制 ${ids.length} 个邀请 ID`);}catch{detailToast('复制失败，请选中邀请 ID 手动复制');}}
 function selectModel(index){

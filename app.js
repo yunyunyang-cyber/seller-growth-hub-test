@@ -28,7 +28,7 @@ function renderCard(item){const selected=state.selected.has(item.key),full=item.
 <div class="badges">${item.top ? '<span class="badge top">Top 款</span>' : ''}${item.matches.map(match=>`<span class="badge ${match.includes('相似')?'similar':match.includes('Top')?'top':''}">${escapeHtml(match)}</span>`).join('')}</div>
 <a class="card-media item-media" href="${escapeHtml(url)}" aria-label="查看商品：${escapeHtml(item.title)}"><img src="${escapeHtml(Catalog.itemImage(item))}" alt="${escapeHtml(item.title)}" loading="lazy">${full?'<span class="quota-tag">名额已满</span>':''}</a>
 <div class="card-body"><div class="item-brand">${escapeHtml(item.brands.join(' / ')||'无品牌')}</div><h3 class="card-title"><a href="${escapeHtml(url)}">${escapeHtml(item.title)}</a></h3>
-<div class="price-row"><span class="price">${priceRange(item)}</span><span class="price-side">${tight?'<span class="quota-pill">剩一个名额</span>':''}<span class="model-count">${item.models.length} 个规格</span></span></div><p class="price-caption">各规格目标参考价</p>
+<div class="price-row"><span class="price">${priceRange(item)}</span><span class="price-side">${tight?'<span class="quota-pill">仅剩 1 个名额</span>':''}<span class="model-count">${item.models.length} 个规格</span></span></div><p class="price-caption">各规格目标参考价</p>
 ${!full&&item.quotaFull?`<p class="quota-line">${item.quotaAvail}/${item.models.length} 个规格可提报，满额规格请在详情页查看</p>`:''}
 <div class="variant">${escapeHtml(unique(item.models.map(x=>x.variant)).slice(0,3).join(' / ')||'点击查看商品规格')}</div><div class="category-line">${escapeHtml([item.l3,item.l4].filter(Boolean).join(' · '))}</div>
 <p class="item-match-note">${item.matched.length<item.models.length?`${item.matched.length} 个规格符合筛选 · 详情可查看全部规格`:`${item.inviteIds.length} 个邀请 ID · 详情查看全部规格`}</p>
