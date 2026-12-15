@@ -80,3 +80,4 @@
 .mo-quota{align-self:flex-start;padding:1px 7px;border-radius:6px;font-size:11px;font-style:normal;font-weight:800;line-height:1.5}
 .mo-quota.full{background:#eceff3;color:#6b7280}
 .mo-quota.tight{background:#fff4e8;color:#c2410c}
+.pagination select{height:38px;border:1px solid #dfe2e7;border-radius:9px;background:#fff;padding:0 8px;color:#30343b}
